@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель администратора</title>
+    <link rel="stylesheet" type="text/css" href="/Styles/admin_panel.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.13/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+    <div class="tabs">
+        <button class="tablinks active" onclick="openTab(event, 'tab1')">Сотрудники</button>
+        <button class="tablinks" onclick="openTab(event, 'tab2')">Услуги</button>
+        <button class="tablinks" onclick="openTab(event, 'tab3')">Записи</button>
+        <button class="tablinks" onclick="openTab(event, 'tab4')">Заявки</button>
+    </div>
+    <div class="profile-container">
+        <button class="profile-btn" onclick="toggleProfilePopup()">
+            <img src="/Resources/Image/profile.png" alt="Profile Icon">
+        </button>
+        <div class="profile-popup" id="profilePopup">
+            <div class="div">
+                <span id="name"></span>
+            </div>
+            <span class="inline"></span>
+            <button onclick="logout()">Перейти на главное меню</button>
+            <button onclick="closeModal1()">Закрыть</button>
+        </div>
+    </div>
+    <div id="tab1" class="tabcontent">
+        <h1>Сотрудники</h1>
+        <input type="text" class="search" id="search-input" placeholder="Поиск сотрудника">
+        <div id="buttons-container" class="buttons-container">
+        </div>
+        <div class="btns">
+            <a href="index.html" class="cancel">Выйти в главное меню</a>
+        </div>
+        <div class="profile-popup" id="profilePopup2">
+            <button onclick="hide()">Скрыть</button>
+        </div>
+    </div>
+    
+    <div id="tab2" class="tabcontent">
+        <h1>Услуги</h1>
+        <input type="text" class="search" id="search-input2" placeholder="Поиск услуги">
+        <div id="buttons-container2" class="buttons-container2">
+        </div>
+        <div class="btns">
+            <button class="select" onclick="openModalAddService()">Добавить</button>
+            <a href="index.html" class="cancel">Выйти в главное меню</a>
+        </div>
+        <div class="profile-popup" id="profilePopup3">
+            <button id="buttonEdit" onclick="openModalServiceEdit(event)">Редактировать</button>
+        </div>
+    </div>
+    <div id="editServiceModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModalServiceEdit()">&times;</span>
+            <h2>Редактирование услуги</h2>
+            <input type="text" id="editNameService" placeholder="Название услуги" style="font-size: 2vmax; width: 100%;">
+            <input type="text" id="editTimeService" placeholder="Длительность услуги" style="font-size: 2vmax; width: 100%;">
+            <input type="text" id="editDescService" placeholder="Описание услуги" style="font-size: 2vmax; width: 100%;">
+            <input type="text" id="editCostService" placeholder="Цена услуги" style="font-size: 2vmax; width: 100%;">
+            <select class="editCategoryService" id="editCategoryService" style="font-size: 2vmax; width: 100%;">
+            </select>
+            <div class="div_con">
+                <button class="edit-button" onclick="saveEditService()" style="font-size: 2vmax; width: 100%;">Сохранить</button>
+            <button class="cancel-button" onclick="closeModalServiceEdit()" style="font-size: 2vmax; width: 100%;">Отмена</button>
+            </div>
+            
+        </div>
+    </div>
+    <div id="addServiceModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>Добавление услуги</h2>
+            <input type="text" class="addNameService" placeholder="Название услуги" style="font-size: 2vmax; width: 100%;">
+            <input type="text" class="addTimeService" placeholder="Длительность услуги" style="font-size: 2vmax; width: 100%;">
+            <input type="text" class="addDescService" placeholder="Описание услуги" style="font-size: 2vmax; width: 100%;">
+            <input type="text" class="addCostService" placeholder="Цена услуги" style="font-size: 2vmax; width: 100%;">
+            <select class="addCategoryService" id="addCategoryService" style="font-size: 2vmax; width: 100%;">
+            </select>
+            <div class="div_con">
+                <button class="edit-button" onclick="saveService()" style="font-size: 2vmax; width: 100%;">Сохранить</button>
+                <button class="cancel-button" onclick="closeModal()" style="font-size: 2vmax; width: 100%;">Отмена</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="tab3" class="tabcontent">
+        <h1>Записи</h1>
+        <input type="text" class="search" id="search-input4" placeholder="Поиск записи">
+        <label for="filter-start-date">От:</label>
+        <input type="date" id="filter-start-date">
+        <label for="filter-end-date">До:</label>
+        <input type="date" id="filter-end-date">
+        <div id="buttons-container3" class="buttons-container3"></div>
+        <div class="btns">
+            <button class="select" onclick="showDateRangePicker()">Создать отчет</button>
+            <a href="index.html" class="cancel">Выйти в главное меню</a>
+        </div>
+        <div id="dateRangeModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeDateRangeModal()">&times;</span>
+                <h2>Выберите диапазон дат</h2>
+                <label for="startDate">От: </label>
+                <input type="date" id="startDate">
+                <label for="endDate">До: </label>
+                <input type="date" id="endDate">
+                <button onclick="createReportOrdersWithDateRange()">Создать отчет</button>
+            </div>
+        </div>
+    </div>
+    <div id="EditOrderModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModalOrder()">&times;</span>
+            <h2>Редактирование записи</h2>
+            <p id="editNameClientOrder" style="font-size: 2vmax; width: 100%;"></p>
+            <p id="editNumberPhoneClientOrder" style="font-size: 2vmax; width: 100%;"></p>
+            <p id="editEmailOrder" style="font-size: 2vmax; width: 100%;"></p>
+            <p id="editDateOrder" style="font-size: 2vmax; width: 100%;"></p>
+            <p id="editTimeOrder" style="font-size: 2vmax; width: 100%;"></p>
+            <p id="editEmployeeOrder" style="font-size: 2vmax; width: 100%;"></p>
+            <select id="editStatusOrder" style="font-size: 2vmax; width: 100%;">
+            </select>
+            <div class="div_con">
+                <button class="edit-button" onclick="saveOrder()" style="font-size: 2vmax; width: 100%;">Сохранить</button>
+            <button class="cancel-button" onclick="closeModalOrder()" style="font-size: 2vmax; width: 100%;">Отмена</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="tab4" class="tabcontent">
+        <h1>Заявки</h1>
+        <input type="text" class="search" id="search-input3" placeholder="Поиск заявки">
+        <div id="buttons-container4" class="buttons-container4">
+        </div>
+        <div class="btns">
+            <a href="index.html" class="cancel">Выйти в главное меню</a>
+        </div>
+        <div class="profile-popup" id="profilePopup4">
+            <button onclick="completeOrderGetRole()">Выполнить</button>
+        </div>
+    </div>
+    
+    
+    <script src="/ViewModels/admin_panel.js"></script>
+</body>
+</html>

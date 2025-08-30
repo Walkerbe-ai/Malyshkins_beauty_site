@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Авторизация</title>
+    <link rel="stylesheet" type="text/css" href="/Styles/sign_in.css">
+</head>
+<body>
+    <form class="div_column">
+        <h1>Авторизация</h1>
+        <input type="text" id="login" name="login" required placeholder="Логин">
+        <input type="password" id="password" name="password" required placeholder="Пароль">
+        <div id="message"></div>
+        <div class="btns">
+            <button type="submit" class="select" id="loginButton">Войти</button>
+            <a href="index.html" class="cancel">Отмена</a>
+        </div>
+    </form>
+    
+    <script src="/ViewModels/sign_in.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Детали записи</title>
+    <link rel="stylesheet" href="/Styles/recording_details.css">
+</head>
+<body>
+    <div class="profile-container">
+        <button class="profile-btn" onclick="toggleProfilePopup()">
+            <img src="/Resources/Image/profile.png" alt="Profile Icon">
+        </button>
+        <div class="profile-popup" id="profilePopup">
+            <div class="div">
+                <span id="name"></span>
+            </div>
+            <span class="inline"></span>
+            <button onclick="getRole()" id="btnGetRole">Запросить роль</button>
+            <button onclick="historyOrder()" id="btnHistoryOrder">История записей</button>
+            <button onclick="logout()">Перейти на главное меню</button>
+            <button onclick="closeModal()">Закрыть</button>
+        </div>
+    </div>
+    <form class="container" id="myForm">
+        <div class="div_column">
+            <h1>Ваши данные</h1>
+            <input type="text" name="Name" id="name" placeholder="Имя" required pattern="[А-ЯЁ][а-яё]*" 
+            title="Имя должно начинаться с большой буквы, на русском языке. Например, Александра.">
+            <input type="tel" data-tel-input name="NumberPhone" id="phone" placeholder="Номер телефона" maxlength="18" 
+            pattern="^(\+7|8) \(\d{3}\) \d{3}-\d{2}-\d{2}$" required title="Например, +7 (999) 999-99-99">
+            <div>
+                <input type="email" name="Email" id="email" placeholder="Адрес эл.почты" title="Введите адрес электронной почты в формате example@example.com" required>  
+                <div id="message" class="message"></div>
+            </div>
+        </div>
+        <div>
+            <h1>Детали записи</h1>
+            <h2 name="IdEmployee"></h2>
+            <h2 name="DateOrder"></h2>
+            <h2 name="StartTimeOrder"></h2>
+            <h2 name="FinalTimeOrder"></h2>
+            <h2></h2>
+            <h2></h2>
+        </div>
+        <div class="btns">
+            <button type="submit" class="select" form="myForm">Записаться</button>
+            <a href="select_date_and_time.html" class="cancel">Отмена</a>
+        </div>
+    </form>
+    <script src="/ViewModels/recording_details.js"></script>
+</body>
+
+
+</html>

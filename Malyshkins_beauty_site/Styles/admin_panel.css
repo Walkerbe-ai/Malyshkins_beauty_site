@@ -1,0 +1,308 @@
+body {
+    margin: 0;
+    background: url('/Resources/Image/Background.jpg') no-repeat center center fixed;
+    background-size: cover;
+}
+*{
+    font-family: 'Times New Roman', Times, serif;
+}
+.tabs {
+    display: flex;
+}
+
+.tablinks {
+    width: 50%;
+    background-color: white;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    height: 3vmax;
+    font-size: 2vmax;
+}
+
+.active {
+    border-bottom: 0.2vmax solid black;
+}
+
+.tabcontent {
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    height: 100%; 
+    text-align: center;
+}
+.search{
+    margin: 20px auto; 
+    width: 15vmax; 
+    padding: 0.5vmax; 
+    font-size: 1.5vmax;
+    border: 0.125vmax solid #FF707070; 
+    border-radius: 0.25vmax; 
+    outline: none; 
+}
+.search:focus {
+    border-color: wheat; 
+}
+.tabcontent > h1{
+    text-align: center;
+    font-size: 2.5vmax;
+}
+
+.buttons-container, .buttons-container2, .buttons-container3, .buttons-container4 {
+    margin: auto; 
+    display: flex;
+    flex-wrap: wrap;
+    border-radius: 1vmax;
+}
+.buttons-container{
+    width: 54vmax;
+}
+.buttons-container2{
+    width: 55.1%;
+}
+.buttons-container3{
+    width: 60%;
+}
+.buttons-container4{
+    width: 58%;
+}
+
+.buttons-container::-webkit-scrollbar, .buttons-container2::-webkit-scrollbar,.buttons-container3::-webkit-scrollbar,.buttons-container4::-webkit-scrollbar    {
+    width: 0.5vmax; 
+}
+
+.buttons-container::-webkit-scrollbar-thumb,.buttons-container2::-webkit-scrollbar-thumb,.buttons-container3::-webkit-scrollbar-thumb,.buttons-container4::-webkit-scrollbar-thumb {
+    background-color: #888; 
+    border-radius: 0.5vmax; 
+    
+}
+
+.buttons-container::-webkit-scrollbar-track,.buttons-container2::-webkit-scrollbar-track,.buttons-container3::-webkit-scrollbar-track,.buttons-container4::-webkit-scrollbar-track    {
+    background-color: #f0f0f0; 
+    border-radius: 0.5vmax;
+    margin-top: 0.5vmax;  
+    margin-bottom: 0.5vmax;   
+}
+
+.btns{
+    text-align: center;
+    margin: 2vmax;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
+
+.btns > a, .select{
+    padding: 1vmax;
+    margin: 0.32vmax;
+    font-size: 2.07vmax;
+    border-radius: 0.5vmax;
+    text-decoration: none;
+    border: none;
+}
+
+.btns > .cancel {
+    background: transparent;
+    border: 0.19vmax solid #FF707070;
+    color: black;
+}
+
+.btns >.cancel:hover {
+    background: white;
+}
+
+.btns > .select{
+    background: linear-gradient(to bottom right, red, purple);
+    color: white;
+    transition: opacity 0.3s ease;
+}
+.select:hover {
+    opacity: 0.8;
+}
+
+.profile-container {
+    position: relative;
+  }
+  
+  .profile-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    position: absolute;
+    right: 0;
+  }
+  .profile-btn img{
+  width: 2.9vmax;
+  }
+  .profile-popup {
+    display: none;
+    position: absolute;
+    right: 0;
+    width: 150px;
+    background-color: #fff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    padding: 10px;
+    border-radius: 5px;
+  }
+  
+  .profile-popup input[type="text"],
+  .profile-popup button {
+    display: block;
+    margin-bottom: 10px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 5px;
+  }
+  
+  .profile-popup button {
+    background: linear-gradient(to bottom right, red, purple);
+    border-radius: 0.25vmax; 
+    color: #fff;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+  }
+  
+  .profile-popup button:hover {
+    opacity: 0.8;
+  }
+  .div{
+    display: flex;
+    justify-content: center;
+}
+.inline{
+    background: black;
+    width: 100%;
+    height: 1px;
+    display: flex;
+    margin: 0.7vmax 0;
+}
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgb(0,0,0);
+    background-color: rgba(0,0,0,0.4);
+    padding-top: 60px;
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 5% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+
+.modal {
+    display: none; 
+    position: fixed; 
+    z-index: 1; 
+    padding-top: 100px; 
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    overflow: auto; 
+    background-color: rgb(0,0,0); 
+    background-color: rgba(0,0,0,0.4); 
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 50%;
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+#editServiceModal select{
+    width: 102.5% !important;
+}
+#editServiceModal input, select{
+    margin: 5px auto; 
+    width: 90%;
+    padding: 0.5vmax; 
+    font-size: 1.5vmax;
+    border: 0.125vmax solid #FF707070; 
+    border-radius: 0.25vmax; 
+    outline: none;
+}
+#addServiceModal select{
+    width: 102.5% !important;
+}
+#addServiceModal input, select{
+    margin: 5px auto; 
+    width: 90%;
+    padding: 0.5vmax; 
+    font-size: 1.5vmax;
+    border: 0.125vmax solid #FF707070; 
+    border-radius: 0.25vmax; 
+    outline: none;
+}
+#addServiceModal h2,#editServiceModal  h2{
+display: flex;
+justify-content: center;
+}
+.edit-button, .cancel-button{
+    background: linear-gradient(to bottom right, red, purple);
+  border-radius: 0.25vmax; 
+  color: #fff;
+  border: none;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+.edit-button:hover,.cancel-button:hover {
+    opacity: 0.8;
+}
+.div_con{
+    display: flex;
+    }
+.div_con button{
+margin: 5px;
+}
+
+#filter-start-date, #filter-end-date{
+    margin: 5px auto; 
+    padding: 0.5vmax; 
+    font-size: 1.5vmax;
+    border: 0.125vmax solid #FF707070; 
+    border-radius: 0.25vmax; 
+    outline: none;}
+    
+#tab3 label{
+font-size: 2vmax;
+}

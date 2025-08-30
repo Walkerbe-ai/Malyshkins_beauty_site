@@ -1,0 +1,197 @@
+body {
+    margin: 0;
+    background: url('/Resources/Image/Background.jpg') no-repeat center center fixed;
+    background-size: cover;
+}
+*{
+    font-family: 'Times New Roman', Times, serif;
+}
+table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 1.5vmax;
+  }
+  th, td {
+    border: 0.1vmax solid #dddddd;
+    text-align: center;
+    padding: 0.4vmax;
+  }
+  th {
+    background-color: #f2f2f2;
+  }
+  .calendar-day {
+    cursor: pointer;
+    background-color: #ffcfcf70;
+    transition: background-color 0.3s, color 0.3s;
+  }
+  .calendar-day.selected {
+    background-color:  black;
+    color: white;
+  }
+  .calendar-day.disabled-day{
+    cursor:not-allowed;
+  
+  }
+  .month-navigation{
+   display: flex;
+  }
+  .month-navigation button {
+    background-color: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    margin: 0.4vmax;
+}
+
+.month-navigation button img {
+    width: 0.2vmax;
+    height: auto;
+}
+
+.tabcontent {
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    height: 100%; 
+    flex-direction: column;
+}
+
+.tabcontent > h1 {
+    text-align: center;
+    font-size: 2.5vmax;
+}
+
+.buttons-container {
+    width: 100%; 
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between; 
+}
+
+.buttons-container button {
+    width: 18%; 
+    margin-bottom: 0.1vmax; 
+}
+
+.buttons-container::-webkit-scrollbar {
+    width: 0.5vmax; 
+}
+
+.buttons-container::-webkit-scrollbar-thumb {
+    background-color: #888; 
+    border-radius: 0.5vmax; 
+}
+.buttons-container button:hover {
+    background-color: white !important;
+}
+.buttons-container::-webkit-scrollbar-track {
+    background-color: #f0f0f0; 
+    border-radius: 0.5vmax;
+    margin-top: 0.5vmax;  
+    margin-bottom: 0.5vmax;   
+}
+.btns{
+    text-align: center;
+    margin: 2vmax;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
+
+.btns > a, .select{
+    padding: 1vmax;
+    margin: 0.32vmax;
+    font-size: 2.07vmax;
+    border-radius: 0.5vmax;
+    text-decoration: none;
+    border: none;
+}
+
+.btns > .cancel {
+    background: transparent;
+    border: 0.19vmax solid #FF707070;
+    color: black;
+}
+
+.btns >.cancel:hover {
+    background: white;
+}
+
+.btns > .select{
+    background: linear-gradient(to bottom right, red, purple);
+    color: white;
+    transition: opacity 0.3s ease;
+}
+.select:hover {
+    opacity: 0.8;
+}
+.profile-container {
+    position: relative;
+  }
+  
+  .profile-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    position: absolute;
+    right: 0;
+  }
+  .profile-btn img{
+  width: 2.9vmax;
+  }
+  .profile-popup {
+    display: none;
+    position: absolute;
+    right: 0;
+    width: 150px;
+    background-color: #fff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    padding: 10px;
+    border-radius: 5px;
+  }
+  
+  .profile-popup input[type="text"],
+  .profile-popup button {
+    display: block;
+    margin-bottom: 10px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 5px;
+  }
+  
+  .profile-popup button {
+    background: linear-gradient(to bottom right, red, purple);
+    border-radius: 0.25vmax; 
+    color: #fff;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+  }
+  
+  .profile-popup button:hover {
+    opacity: 0.8;
+  }
+  
+.div{
+    display: flex;
+    justify-content: center;
+}
+.inline{
+    background: black;
+    width: 100%;
+    height: 1px;
+    display: flex;
+    margin: 0.7vmax 0;
+}
+.error{
+    font-size: 1.5vmax;
+    text-align: center;
+}
+
+h3{
+font-size: 1.5vmax;
+}
+
+.arrow{
+    font-size: 1.5vmax;
+}

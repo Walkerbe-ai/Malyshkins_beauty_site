@@ -1,0 +1,122 @@
+body {
+    margin: 0;
+    background: url('/Resources/Image/Background.jpg') no-repeat center center fixed;
+    background-size: cover;
+    font-family: 'Times New Roman', Times, serif;
+    padding: 0;
+}
+
+h1{
+text-align: center;
+}
+.schedule {
+  width: 90%;
+  margin: 0 auto;
+  background-color: Linen;
+  display: flex;
+  flex-direction: row;
+  font-size: 1vmax;
+}
+.day {
+  border: 1px solid #ccc;
+  padding: 10px;
+}
+.day-header {
+  font-weight: bold;
+  margin-bottom: 1vmax;
+}
+.time{
+background-color: wheat;
+height:2vmax;
+align-items: center;
+display: flex;
+}
+
+.profile-container {
+  position: relative;
+}
+
+.profile-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  position: absolute;
+  right: 0;
+}
+.profile-btn img{
+  width: 2.9vmax;
+}
+.profile-popup {
+  display: none;
+  position: absolute;
+  right: 0;
+  width: 150px;
+  background-color: #fff;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  padding: 10px;
+  border-radius: 5px;
+}
+
+.profile-popup input[type="text"],
+.profile-popup .logout-btn {
+  display: block;
+  margin-bottom: 10px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 5px;
+}
+
+.profile-popup .logout-btn {
+  background-color: #ff0000;
+  color: #fff;
+  border: none;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+.profile-popup .logout-btn:hover {
+  background-color: #cc0000;
+}
+.close-btn {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  color: #666;
+}
+.close-btn:hover {
+  color: #333;
+}
+
+
+.status-confirmed {
+  color: blue;
+}
+
+.status-cancelled {
+  color: red;
+}
+
+.status-not-confirmed {
+  color: yellow;
+}
+
+.status-no-show {
+  color: orange;
+}
+
+.status-completed {
+  color: green;
+}
+.schedule-controls button{
+  background: linear-gradient(to bottom right, red, purple);
+  border-radius: 0.25vmax; 
+  color: #fff;
+  border: none;
+  padding: 5px 10px;
+  cursor: pointer;
+}

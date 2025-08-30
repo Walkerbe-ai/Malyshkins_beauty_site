@@ -1,0 +1,64 @@
+body {
+    margin: 0;
+    background: url('/Resources/Image/Background.jpg') no-repeat center center fixed;
+    background-size: cover;
+}
+.div_column{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: absolute;
+    align-items: center;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+input{
+width: 23vmax;
+font-size: 1.3vmax;
+border: none;
+border-bottom: 0.1vmax solid black; 
+outline: none; 
+background-color: transparent;
+margin: 0.5vmax;
+}
+.btns{
+    text-align: center;
+    margin: 1vmax;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;        
+}
+.btns > a,button{
+    padding: 1vmax;
+    margin: 0.32vmax;
+    font-size: 1.5vmax;
+    border-radius: 0.5vmax;
+    text-decoration: none;
+    border: none;
+}
+.btns > .cancel {
+    background: transparent;
+    border: 0.19vmax solid #FF707070;
+    color: black;
+}
+
+.btns >.cancel:hover {
+    background: white;
+    transform: scale(1.1);
+}
+
+.btns > .select{
+    background: linear-gradient(to bottom right, red, purple);
+    color: white;
+    transition: opacity 0.3s ease;
+}
+.select:hover {
+    opacity: 0.8;
+    transform: scale(1.1);
+}    
+#message{
+   color: red;
+   font-size: 1.3vmax;
+}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Выбор даты и времени</title>
+    <link rel="stylesheet" href="/Styles/select_date_and_time.css">
+</head>
+<body>
+    <div class="profile-container">
+        <button class="profile-btn" onclick="toggleProfilePopup()">
+            <img src="/Resources/Image/profile.png" alt="Profile Icon">
+        </button>
+        <div class="profile-popup" id="profilePopup">
+            <div class="div">
+                <span id="name"></span>
+            </div>
+            <span class="inline"></span>
+            <button onclick="getRole()" id="btnGetRole">Запросить роль</button>
+            <button onclick="historyOrder()" id="btnHistoryOrder">История записей</button>
+            <button onclick="logout()">Перейти на главное меню</button>
+            <button onclick="closeModal()">Закрыть</button>
+        </div>
+    </div>
+    <div id="calendar-container"></div>
+    <div id="tab2" class="tabcontent">
+        <h1>Выбор времени</h1>
+        <h2 class="error">Приносим свои извинения. 
+        На текущий день нет свободного времени на запись. 
+        Мы рекомендуем Вам выбрать другой день.</h2>
+        <div id="buttons-container" class="buttons-container">
+        </div>
+    </div>
+    <div class="btns">
+        <button class="select" >Выбрать</button>
+        <a href="select_employee.html" class="cancel">Отмена</a>
+    </div>
+    <script src="/ViewModels/select_date_and_time.js"></script>
+</body>
+</html>

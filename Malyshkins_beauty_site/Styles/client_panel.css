@@ -1,0 +1,81 @@
+body {
+    margin: 0;
+    background: url('/Resources/Image/Background.jpg') no-repeat center center fixed;
+    background-size: cover;
+}
+.tabcontent {
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    height: 100%; 
+    flex-direction: column;
+}
+
+.tabcontent > h1{
+    text-align: center;
+    font-size: 2.5vmax;
+}
+
+.buttons-container {
+    width: 40%;
+    margin: auto; 
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto; 
+    max-height: 32vmax; 
+    border: 0.2vmax solid #FF707070;
+    border-radius: 1vmax;
+}
+
+.buttons-container::-webkit-scrollbar {
+    width: 0.5vmax; 
+}
+
+.buttons-container::-webkit-scrollbar-thumb {
+    background-color: #888; 
+    border-radius: 0.5vmax; 
+    
+}
+
+.buttons-container::-webkit-scrollbar-track {
+    background-color: #f0f0f0; 
+    border-radius: 0.5vmax;
+    margin-top: 0.5vmax;  
+    margin-bottom: 0.5vmax;   
+}
+
+.btns{
+    text-align: center;
+    margin: 2vmax;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
+
+.btns > a, .select{
+    padding: 1vmax;
+    margin: 0.32vmax;
+    font-size: 2.07vmax;
+    border-radius: 0.5vmax;
+    text-decoration: none;
+    border: none;
+}
+
+.btns > .cancel {
+    background: transparent;
+    border: 0.19vmax solid #FF707070;
+    color: black;
+}
+
+.btns >.cancel:hover {
+    background: white;
+}
+
+.btns > .select{
+    background: linear-gradient(to bottom right, red, purple);
+    color: white;
+    transition: opacity 0.3s ease;
+}
+.select:hover {
+    opacity: 0.8;
+}

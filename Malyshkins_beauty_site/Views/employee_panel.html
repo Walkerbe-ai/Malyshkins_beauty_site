@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель сотрудника</title>
+    <link rel="stylesheet" href="/Styles/employee_panel.css">
+</head>
+<body>
+    <div class="profile-container">
+        <button class="profile-btn" onclick="toggleProfilePopup()">
+            <img src="/Resources/Image/profile.png" alt="Profile Icon">
+        </button>
+        <div class="profile-popup" id="profilePopup">
+            <div>
+                <button class="close-btn" onclick="toggleProfilePopup()">✖</button>
+                <span id="name"></span>
+            </div>
+            <button onclick="logout()" class="logout-btn">Перейти на главное меню</button>
+        </div>
+    </div>
+    <h1>Расписание сотрудника</h1>
+    <div class="schedule">
+        <div class="schedule-controls">
+        </div>
+    </div>
+    
+    <script src="/ViewModels/employee_panel.js"></script>
+</body>
+</html>
